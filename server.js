@@ -12,7 +12,7 @@ const io = new Server(server, {
   pingInterval: 25000
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'docs')));
 
 // ==================== 棋盘定义 ====================
 const SPACE_TYPES = { PROPERTY: 'property', CHANCE: 'chance', COMMUNITY: 'community', TAX: 'tax', CORNER: 'corner', GOTO_JAIL: 'goto_jail' };
