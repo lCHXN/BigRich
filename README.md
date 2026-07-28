@@ -11,25 +11,32 @@
 
 ## 🚀 快速部署
 
-### 方式一：Render.com（推荐，一步部署）
+### 📦 Netlify 一键部署（推荐 · 完全免费）
 
-1. 将代码推送到你的 GitHub 仓库
-2. 打开 [render.com](https://render.com)，注册账号
-3. 点击 `New +` → `Web Service`
-4. 连接你的 GitHub 仓库，选择此项目
-5. 配置：
-   - **Build Command**: `npm install`
-   - **Start Command**: `node server.js`
-   - **Plan**: Free 即可
-6. 点击 `Deploy Web Service`，等待部署完成
-7. 获得 `https://xxx.onrender.com` 地址，分享给朋友即可！
+游戏已改造为 **P2P 架构**（PeerJS WebRTC），纯静态文件，无需任何后端服务器。
 
-### 方式二：Netlify（前端）+ Render（后端）
+**三步上线：**
 
-1. **后端**：按方式一部署 Render 后端
-2. **前端**：
-   - 修改 `public/game.js` 第一行的 `io()` 为 `io('你的Render地址')`
-   - 将 `public/` 目录部署到 Netlify（拖拽上传或连接 GitHub）
+1. 打开 [netlify.com](https://app.netlify.com)，用 **GitHub 登录**
+2. 点击 **"Add new site"** → **"Import an existing project"** → 选择 GitHub
+3. 授权并选择 `lCHXN/BigRich` 仓库，设置：
+   - **Publish directory**: `public`
+   - **Build command**: 留空（纯静态，不需要构建）
+4. 点 **Deploy site**，几秒后即可访问！
+
+> 🎉 零成本 · 零服务器 · WebRTC P2P 直连，房主浏览器就是服务器。
+
+或者直接在 Netlify 拖拽 `public/` 文件夹上传也行！
+
+### 🛠 本地运行
+
+```bash
+npm install
+node server.js
+# 打开 http://localhost:3000（Express 提供静态文件服务）
+```
+
+也可以直接用任意静态服务器打开 `public/` 目录，比如 VS Code 的 Live Server 插件。
 
 ## 🎲 玩法说明
 
@@ -64,11 +71,20 @@ node server.js
 
 ```
 big-rich/
-├── server.js        # 游戏服务端（Socket.IO + Express）
+├── server.js        # Express 本地服务器（可选，用于本地开发）
 ├── package.json
-├── public/
-│   ├── index.html   # 游戏页面
-│   ├── style.css    # 样式
-│   └── game.js      # 客户端逻辑 + Canvas绘制
-└── .gitignore
+├── public/          # → 部署到 Netlify 的目录
+│   ├── index.html   # 游戏页面（加载 PeerJS CDN）
+│   ├── style.css    # 深色主题样式
+│   └── game.js      # P2P 游戏逻辑 + Canvas 棋盘绘制
+├── .gitignore
+└── README.md
 ```
+
+## 🔗 技术架构
+
+- **P2P 通信**: [PeerJS](https://peerjs.com) (WebRTC Data Channels)
+- **游戏逻辑**: 房主浏览器运行（无需后端服务器）
+- **棋盘渲染**: HTML5 Canvas
+- **部署**: Netlify 纯静态托管
+- **玩家数**: 1-4 人
